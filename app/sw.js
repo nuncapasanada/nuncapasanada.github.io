@@ -1,6 +1,6 @@
 /* Service worker de Aguante: guarda la app para que funcione sin conexión (RNF2).
    No hace peticiones a ningún servidor propio: solo cachea los archivos de la propia app. */
-var CACHE = 'aguante-1.3.9';
+var CACHE = 'aguante-1.3.11';
 var ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icono-192.png', './icono-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ARCHIVOS); }).then(function () { return self.skipWaiting(); }));

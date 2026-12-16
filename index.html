@@ -41,6 +41,15 @@ body{margin:0;background:var(--fondo);color:var(--texto);font:400 1rem/1.45 var(
 .nombre{font:400 1.6rem/1 var(--sten);letter-spacing:.06em}
 .lema{font-size:.82rem;font-weight:700;color:var(--texto-2);margin-top:4px}
 .marca{display:flex;flex-direction:column;min-width:0}
+/* Las guías (1.3.11): R las veía invisibles. Arriba, en la cabecera, y en su propia parte, después de «Ya ha pasado» */
+.top-guias{margin-left:auto;padding:8px 16px;border:1px solid var(--borde);border-radius:999px;background:var(--superficie);color:var(--texto);font-weight:800;text-decoration:none;white-space:nowrap}
+.top-guias:hover{text-decoration:underline}
+.guias-sec{margin-top:64px;display:grid;gap:14px}
+.guias-sec p{margin:0;max-width:60ch}
+.guias-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.guias-lista a{display:flex;align-items:center;justify-content:space-between;gap:10px;height:100%;padding:14px 16px;background:var(--superficie);border:1px solid var(--borde);border-left:4px solid var(--acento);border-radius:6px;color:var(--texto);font-weight:800;line-height:1.25;text-decoration:none}
+.guias-lista a::after{content:"›";font-size:1.4rem;line-height:1;color:var(--texto-2)}
+.guias-lista a:hover{text-decoration:underline}
 /* El cartón rasgado de la portada de la app (UX-54, TEM-14): el del marcador de la despensa y el del cierre */
 .hero-fondo{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;clip-path:inset(0 round 6px 0 0 0)}
 .hf-luz{stop-color:var(--carton-luz)}.hf-pen{stop-color:var(--carton-penumbra)}.hf-0{stop-opacity:0}.hf-luces{mix-blend-mode:soft-light}
@@ -49,7 +58,7 @@ h1{margin:0;font:inherit}
 .gancho{display:block;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-2);line-height:1.35}
 .pregunta{display:block;margin-top:10px;font-size:clamp(2.1rem,1.3rem + 3.6vw,3.5rem);font-weight:800;line-height:1.05;text-wrap:balance}
 /* Los títulos de cada parte, grandes, como en singlenote (P-346) */
-.ventajas h2,.despensa h2,.pasado h2,.simular h2{margin:0;font-size:clamp(1.6rem,1.15rem + 2vw,2.35rem);line-height:1.08;font-weight:800;text-wrap:balance}
+.ventajas h2,.despensa h2,.pasado h2,.guias-sec h2,.simular h2{margin:0;font-size:clamp(1.6rem,1.15rem + 2vw,2.35rem);line-height:1.08;font-weight:800;text-wrap:balance}
 .sello{position:absolute;pointer-events:none;z-index:1;top:-6px;right:-4px;width:min(40%,8.25rem);--sello-tinta:var(--acento-texto)}
 .sello-tinta{display:block;width:100%;height:auto;color:var(--sello-tinta);mix-blend-mode:multiply}
 .sello-calado{fill:var(--sello-base)}
@@ -249,7 +258,7 @@ footer a{color:var(--texto)}
 </style></head>
 <body>
 <div class="pag" lang="es">
-  <header class="top"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><defs><clipPath id="lgIcono"><rect width="72" height="72" rx="17"/></clipPath></defs><g clip-path="url(#lgIcono)"><rect width="72" height="72" fill="#0C2240"/><path d="M42 0V72M54 0V72M66 0V72M36 12H72M36 24H72M36 36H72M36 48H72M36 60H72" stroke="#9ED8FF" stroke-opacity=".18" stroke-width="1"/><rect width="36" height="72" fill="#2A2F33"/><rect x="12" y="22" width="24" height="28" fill="#C0935F"/><rect x="12" y="22" width="24" height="5" fill="#DCC7A1"/><rect x="36" y="22.8" width="23.2" height="26.4" fill="none" stroke="#9ED8FF" stroke-width="1.6" stroke-dasharray="3.2 2.4"/><path d="M36 0V72" stroke="#FFD68A" stroke-width="1.4"/></g><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="rgba(255,255,255,.14)"/></svg><div class="marca"><span class="nombre">AGUANTE</span><span class="lema">Mejor saberlo antes.</span></div></header>
+  <header class="top"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><defs><clipPath id="lgIcono"><rect width="72" height="72" rx="17"/></clipPath></defs><g clip-path="url(#lgIcono)"><rect width="72" height="72" fill="#0C2240"/><path d="M42 0V72M54 0V72M66 0V72M36 12H72M36 24H72M36 36H72M36 48H72M36 60H72" stroke="#9ED8FF" stroke-opacity=".18" stroke-width="1"/><rect width="36" height="72" fill="#2A2F33"/><rect x="12" y="22" width="24" height="28" fill="#C0935F"/><rect x="12" y="22" width="24" height="5" fill="#DCC7A1"/><rect x="36" y="22.8" width="23.2" height="26.4" fill="none" stroke="#9ED8FF" stroke-width="1.6" stroke-dasharray="3.2 2.4"/><path d="M36 0V72" stroke="#FFD68A" stroke-width="1.4"/></g><rect x=".5" y=".5" width="71" height="71" rx="16.5" fill="none" stroke="rgba(255,255,255,.14)"/></svg><div class="marca"><span class="nombre">AGUANTE</span><span class="lema">Mejor saberlo antes.</span></div><a class="top-guias" href="guias/">Guías</a></header>
   <main>
     <section class="portada" aria-labelledby="titulo">
       <h1 id="titulo"><span class="gancho" id="frase">Un apagón no avisa.</span> <span class="pregunta">¿Cuántos días aguanta tu casa?</span></h1>
@@ -419,6 +428,11 @@ footer a{color:var(--texto)}
         <figcaption id="v2-txt">Ocho hechos con su fecha, de 2020 a 2026, y, después, Aguante: una casa pasa de 6 a 30 días con dos compras, y en Simular se prueba qué pasa sin agua corriente. Acaba con la insignia de Google Play.</figcaption>
       </figure>
     </section>
+    <section class="guias-sec" id="guias" aria-labelledby="guias-t">
+      <h2 id="guias-t">Guías para aguantar en casa</h2>
+      <p>Qué tener en casa para un apagón, una nevada o un corte de agua, con las cifras con las que calcula Aguante y de dónde sale cada una.</p>
+      <ul class="guias-lista"><li><a href="guias/kit-emergencia-72-horas/">Kit de emergencia para 72 horas</a></li><li><a href="guias/agua-por-persona/">Cuánta agua guardar</a></li><li><a href="guias/despensa-de-emergencia/">Despensa de emergencia</a></li><li><a href="guias/comida-que-no-caduca/">Comida que no caduca</a></li><li><a href="guias/caduca-el-agua-embotellada/">¿Caduca el agua embotellada?</a></li><li><a href="guias/apagon-nevera-congelador/">Nevera y congelador sin luz</a></li><li><a href="guias/bebes-mayores-dietas-mascotas/">Bebés, mayores, dietas y mascotas</a></li></ul>
+    </section>
     <section class="simular" id="simular" aria-labelledby="simular-t">
       <div class="sim-txt">
         <p class="sim-marca">Simular</p>
@@ -446,7 +460,7 @@ footer a{color:var(--texto)}
   <footer>
     <p>Aguante da una estimación con tus datos. No es una garantía ni un consejo médico.</p>
     <p><a href="guias/">Guías para aguantar en casa</a>. Esta web no usa cookies ni analítica. <a href="privacidad.html">Política de privacidad</a></p>
-    <p>Contacto: <a href="mailto:hastaquepasa@gmail.com">hastaquepasa@gmail.com</a>. Aguante 1.3.9.</p>
+    <p>Contacto: <a href="mailto:hastaquepasa@gmail.com">hastaquepasa@gmail.com</a>. Aguante 1.3.11.</p>
     <p>Los códigos de barras usan datos de Open Food Facts, Open Beauty Facts y Open Products Facts (ODbL).</p>
     <p>Google Play y el logotipo de Google Play son marcas de Google LLC.</p>
   </footer>
